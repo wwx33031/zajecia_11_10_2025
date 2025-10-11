@@ -70,14 +70,23 @@ class FinanceUI {
 
     const formData = new FormData(this.transactionForm);
     const rawAmount = formData.get("amount");
-    const amount = parseFloat(rawAmount || 0);
+    const transactionType = formData.get("type") || "expense";
+
+    // Parsuj kwotę - dla przychodów domyślnie 0, dla wydatków wymagana
+    let amount;
+    if (transactionType === "income") {
+      amount = parseFloat(rawAmount || 0);
+    } else {
+      amount = parseFloat(rawAmount || "");
+      if (isNaN(amount)) amount = 0;
+    }
 
     const transaction = {
       amount: amount,
       description: (formData.get("description") || "").trim(),
       category: formData.get("category") || "",
       date: formData.get("date") || "",
-      type: formData.get("type") || "expense",
+      type: transactionType,
     };
 
     // Validation
@@ -99,12 +108,21 @@ class FinanceUI {
   }
 
   validateTransaction(transaction) {
-    if (
-      !transaction.amount ||
-      isNaN(transaction.amount) ||
-      transaction.amount <= 0
-    ) {
-      this.showNotification("Kwota musi być większa niż 0", "error");
+    // Sprawdź czy kwota jest prawidłową liczbą
+    if (isNaN(transaction.amount) || transaction.amount < 0) {
+      this.showNotification("Kwota musi być prawidłową liczbą większą lub równą 0", "error");
+      return false;
+    }
+
+    // Sprawdź czy kwota jest większa niż 0 dla wydatków
+    if (transaction.type === "expense" && transaction.amount <= 0) {
+      this.showNotification("Kwota wydatku musi być większa niż 0", "error");
+      return false;
+    }
+
+    // Dla przychodów kwota 0 jest akceptowalna
+    if (transaction.type === "income" && transaction.amount < 0) {
+      this.showNotification("Kwota przychodu nie może być ujemna", "error");
       return false;
     }
     if (!transaction.description) {
