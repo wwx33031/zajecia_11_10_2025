@@ -46,7 +46,10 @@ class FinanceStorage {
   getAllTransactions() {
     try {
       const data = localStorage.getItem(this.STORAGE_KEY);
-      return data ? JSON.parse(data) : [];
+      console.log("Raw data from localStorage:", data);
+      const parsed = data ? JSON.parse(data) : [];
+      console.log("Parsed transactions:", parsed);
+      return parsed;
     } catch (error) {
       console.error("Error loading transactions:", error);
       return [];
@@ -56,13 +59,23 @@ class FinanceStorage {
   saveTransaction(transaction) {
     try {
       const transactions = this.getAllTransactions();
+      console.log("Current transactions before save:", transactions);
+
       const newTransaction = {
         ...transaction,
         id: Date.now().toString(),
         date: transaction.date || new Date().toISOString().split("T")[0],
       };
+
+      console.log("New transaction to save:", newTransaction);
       transactions.push(newTransaction);
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(transactions));
+
+      const dataToSave = JSON.stringify(transactions);
+      console.log("Data to save to localStorage:", dataToSave);
+
+      localStorage.setItem(this.STORAGE_KEY, dataToSave);
+      console.log("Data saved to localStorage successfully");
+
       return newTransaction;
     } catch (error) {
       console.error("Error saving transaction:", error);
