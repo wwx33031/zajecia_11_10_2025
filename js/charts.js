@@ -50,7 +50,10 @@ class FinanceCharts {
   }
 
   renderExpensesChart() {
-    const ctx = document.getElementById("expenses-chart");
+    const canvas = document.getElementById("expenses-chart");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const expensesByCategory = financeStorage.getExpensesByCategory();
@@ -118,7 +121,10 @@ class FinanceCharts {
   }
 
   renderTrendChart() {
-    const ctx = document.getElementById("trend-chart");
+    const canvas = document.getElementById("trend-chart");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const transactions = financeStorage.getAllTransactions();
