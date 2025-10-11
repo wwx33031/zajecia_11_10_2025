@@ -1,0 +1,192 @@
+/* Personal Finance Tracker - Theme Variables */
+
+/* Light Theme (Default) */
+:root {
+    /* Colors */
+    --primary-color: #4a6fa5;
+    --primary-dark: #3a5a8a;
+    --primary-light: #5a7bb8;
+    --secondary-color: #5cb85c;
+    --success-color: #5cb85c;
+    --danger-color: #d9534f;
+    --warning-color: #f0ad4e;
+    --info-color: #5bc0de;
+
+    /* Backgrounds */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --card-bg: #ffffff;
+    --modal-bg: #ffffff;
+
+    /* Text Colors */
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --text-muted: #868e96;
+    --text-white: #ffffff;
+
+    /* Borders */
+    --border-color: #dee2e6;
+    --border-light: #e9ecef;
+    --border-dark: #adb5bd;
+
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #4a6fa5, #5a7bb8);
+    --gradient-success: linear-gradient(135deg, #5cb85c, #449d44);
+    --gradient-danger: linear-gradient(135deg, #d9534f, #c9302c);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    /* Colors */
+    --primary-color: #5a7bb8;
+    --primary-dark: #4a6b98;
+    --primary-light: #6a8bc8;
+    --secondary-color: #6cb86c;
+    --success-color: #6cb86c;
+    --danger-color: #e9634f;
+    --warning-color: #f0b85e;
+    --info-color: #6bc0de;
+
+    /* Backgrounds */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #404040;
+    --card-bg: #2d2d2d;
+    --modal-bg: #2d2d2d;
+
+    /* Text Colors */
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --text-muted: #6c757d;
+    --text-white: #ffffff;
+
+    /* Borders */
+    --border-color: #495057;
+    --border-light: #343a40;
+    --border-dark: #6c757d;
+
+    /* Shadows */
+    --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3);
+    --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.5);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #5a7bb8, #6a8bc8);
+    --gradient-success: linear-gradient(135deg, #6cb86c, #5ca85c);
+    --gradient-danger: linear-gradient(135deg, #e9634f, #d9534f);
+}
+
+/* Theme Transition */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Theme-specific component overrides */
+[data-theme="dark"] .header {
+    background: linear-gradient(135deg, #2d2d2d, #3d3d3d);
+}
+
+[data-theme="dark"] .theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group select {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus {
+    border-color: var(--primary-color);
+    background: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+    background: var(--bg-secondary);
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .summary-card {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .transaction-item {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .transaction-item:hover {
+    border-color: var(--primary-color);
+}
+
+[data-theme="dark"] .transactions-list {
+    border-color: var(--border-color);
+    background: var(--bg-primary);
+}
+
+[data-theme="dark"] .chart-box {
+    background: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000;
+        --shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] {
+        --border-color: #fff;
+        --bg-primary: #000;
+        --text-primary: #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Print styles */
+@media print {
+    :root {
+        --bg-primary: #fff;
+        --text-primary: #000;
+        --card-bg: #fff;
+    }
+
+    .header,
+    .theme-toggle,
+    .export-section {
+        display: none;
+    }
+
+    .section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
