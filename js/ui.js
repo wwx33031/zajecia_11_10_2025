@@ -84,6 +84,10 @@ class FinanceUI {
     const rawDescription = formData.get("description") || "";
     const trimmedDescription = rawDescription.trim();
 
+    console.log("Raw description from form:", rawDescription);
+    console.log("Trimmed description:", trimmedDescription);
+    console.log("Description length:", trimmedDescription.length);
+
     const transaction = {
       amount: amount,
       description: trimmedDescription,
@@ -91,6 +95,8 @@ class FinanceUI {
       date: formData.get("date") || "",
       type: transactionType,
     };
+
+    console.log("Transaction object:", transaction);
 
     // Validation
     if (!this.validateTransaction(transaction)) {
@@ -131,6 +137,9 @@ class FinanceUI {
       this.showNotification("Kwota przychodu nie może być ujemna", "error");
       return false;
     }
+    console.log("Validating description:", transaction.description);
+    console.log("Description length:", transaction.description ? transaction.description.length : "undefined");
+
     if (!transaction.description || transaction.description.length === 0) {
       this.showNotification("Opis jest wymagany", "error");
       return false;
