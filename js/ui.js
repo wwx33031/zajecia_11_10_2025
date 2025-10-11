@@ -81,9 +81,12 @@ class FinanceUI {
       if (isNaN(amount)) amount = 0;
     }
 
+    const rawDescription = formData.get("description") || "";
+    const trimmedDescription = rawDescription.trim();
+
     const transaction = {
       amount: amount,
-      description: (formData.get("description") || "").trim(),
+      description: trimmedDescription,
       category: formData.get("category") || "",
       date: formData.get("date") || "",
       type: transactionType,
@@ -110,7 +113,10 @@ class FinanceUI {
   validateTransaction(transaction) {
     // Sprawdź czy kwota jest prawidłową liczbą
     if (isNaN(transaction.amount) || transaction.amount < 0) {
-      this.showNotification("Kwota musi być prawidłową liczbą większą lub równą 0", "error");
+      this.showNotification(
+        "Kwota musi być prawidłową liczbą większą lub równą 0",
+        "error"
+      );
       return false;
     }
 
@@ -125,7 +131,7 @@ class FinanceUI {
       this.showNotification("Kwota przychodu nie może być ujemna", "error");
       return false;
     }
-    if (!transaction.description) {
+    if (!transaction.description || transaction.description.length === 0) {
       this.showNotification("Opis jest wymagany", "error");
       return false;
     }
