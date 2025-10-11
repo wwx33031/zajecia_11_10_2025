@@ -70,21 +70,15 @@ class FinanceUI {
 
     const formData = new FormData(this.transactionForm);
     const rawAmount = formData.get("amount");
-    const amount = parseFloat(rawAmount);
-
-    console.log("Raw amount from form:", rawAmount);
-    console.log("Parsed amount:", amount);
-    console.log("Is amount NaN?", isNaN(amount));
+    const amount = parseFloat(rawAmount || 0);
 
     const transaction = {
       amount: amount,
-      description: formData.get("description").trim(),
-      category: formData.get("category"),
-      date: formData.get("date"),
-      type: formData.get("type"),
+      description: (formData.get("description") || "").trim(),
+      category: formData.get("category") || "",
+      date: formData.get("date") || "",
+      type: formData.get("type") || "expense",
     };
-
-    console.log("Transaction object:", transaction);
 
     // Validation
     if (!this.validateTransaction(transaction)) {
@@ -92,9 +86,7 @@ class FinanceUI {
     }
 
     try {
-      const savedTransaction = financeStorage.saveTransaction(transaction);
-      console.log("Saved transaction:", savedTransaction);
-
+      financeStorage.saveTransaction(transaction);
       this.transactionForm.reset();
       this.setDefaultDate();
       this.renderTransactions();
@@ -107,7 +99,11 @@ class FinanceUI {
   }
 
   validateTransaction(transaction) {
-    if (!transaction.amount || isNaN(transaction.amount) || transaction.amount <= 0) {
+    if (
+      !transaction.amount ||
+      isNaN(transaction.amount) ||
+      transaction.amount <= 0
+    ) {
       this.showNotification("Kwota musi być większa niż 0", "error");
       return false;
     }
