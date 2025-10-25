@@ -5,6 +5,7 @@ Aplikacja webowa do śledzenia finansów osobistych napisana w HTML, CSS i JavaS
 ## Opis projektu
 
 Personal Finance Tracker to intuicyjna aplikacja umożliwiająca użytkownikom:
+
 - Rejestrowanie przychodów i wydatków
 - Kategoryzowanie transakcji
 - Generowanie raportów finansowych
@@ -14,6 +15,7 @@ Personal Finance Tracker to intuicyjna aplikacja umożliwiająca użytkownikom:
 ## Funkcjonalności
 
 ### Podstawowe
+
 - ✅ Dodawanie transakcji (przychody/wydatki)
 - ✅ Kategoryzowanie transakcji
 - ✅ Wyświetlanie listy transakcji z sortowaniem i filtrowaniem
@@ -21,6 +23,7 @@ Personal Finance Tracker to intuicyjna aplikacja umożliwiająca użytkownikom:
 - ✅ Responsywny design
 
 ### Zaawansowane
+
 - ✅ Motyw ciemny/jasny
 - ✅ Wykresy kołowe (rozkład wydatków po kategoriach)
 - ✅ Wykresy liniowe (trendy finansowe w czasie)
@@ -31,6 +34,7 @@ Personal Finance Tracker to intuicyjna aplikacja umożliwiająca użytkownikom:
 ## Architektura projektu
 
 ### Struktura plików
+
 ```
 personal-finance-tracker/
 ├── index.html              # Główna strona aplikacji
@@ -48,6 +52,7 @@ personal-finance-tracker/
 ```
 
 ### Technologie
+
 - **Frontend**: HTML5, CSS3, JavaScript ES6+
 - **Biblioteki**: Chart.js (wykresy)
 - **Storage**: Browser localStorage
@@ -56,12 +61,14 @@ personal-finance-tracker/
 ## Instalacja i uruchomienie
 
 1. Sklonuj repozytorium:
+
 ```bash
 git clone <repository-url>
 cd personal-finance-tracker
 ```
 
 2. Otwórz aplikację w przeglądarce:
+
 ```bash
 # Otwórz plik index.html w przeglądarce
 open index.html
@@ -74,6 +81,7 @@ python -m http.server 8000
 ## Użytkowanie
 
 ### Dodawanie transakcji
+
 1. Wypełnij formularz:
    - Kwota (wymagane)
    - Opis (wymagany)
@@ -82,15 +90,18 @@ python -m http.server 8000
    - Typ (przychód/wydatek)
 
 ### Filtrowanie i sortowanie
+
 - Użyj filtrów kategorii i dat do zawężenia wyników
 - Sortuj transakcje po dacie lub kwocie
 
 ### Wizualizacja danych
+
 - Zobacz podsumowanie finansowe w sekcji "Podsumowanie"
 - Analizuj wydatki w wykresach kołowych
 - Śledź trendy w wykresach liniowych
 
 ### Eksport danych
+
 - **CSV**: Pobierz wszystkie transakcje w formacie CSV
 - **PDF**: Wydrukuj raport finansowy
 
@@ -112,6 +123,7 @@ Projekt został zrealizowany zgodnie z metodyką incremental development:
 ## Kryteria zaliczenia
 
 Projekt spełnia wszystkie wymagania:
+
 - ✅ Szczegółowa specyfikacja projektu (30 pkt)
 - ✅ Tablica Trello z zadaniami (30 pkt)
 - ✅ Repozytorium Git (30 pkt)

@@ -138,7 +138,10 @@ class FinanceUI {
       return false;
     }
     console.log("Validating description:", transaction.description);
-    console.log("Description length:", transaction.description ? transaction.description.length : "undefined");
+    console.log(
+      "Description length:",
+      transaction.description ? transaction.description.length : "undefined"
+    );
 
     if (!transaction.description || transaction.description.length === 0) {
       this.showNotification("Opis jest wymagany", "error");
