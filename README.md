@@ -31,6 +31,10 @@ Personal Finance Tracker to intuicyjna aplikacja umożliwiająca użytkownikom:
 - ✅ Eksport raportów do PDF (drukowanie)
 - ✅ Lokalne przechowywanie danych
 
+## TODO:
+
+- Zmiana koloru interfejsu
+
 ## Architektura projektu
 
 ### Struktura plików
